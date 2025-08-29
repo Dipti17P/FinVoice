@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Invoice - FinTrack</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <h2 class="brand">💰 FinTrack</h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashborad1.html">Dashboard</a></li>
+      <li><a href="reports.html">Reports</a></li>
+      <li><a href="auth.html">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="form-page">
+    <section class="card">
+      <h3>Upload Invoice</h3>
+      <div class="upload-box" id="uploadBox">
+        <p>📤 Drag & Drop or Click to Upload Invoice</p>
+        <input id="invoiceInput" type="file" accept="image/*,.pdf" hidden />
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

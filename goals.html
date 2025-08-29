@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fintrack - Add Goal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #f3f6fa;
+      color: #17408b;
+    }
+    .navbar {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 0;
+    }
+    .navbar-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      padding: 0 2.5rem;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    nav {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.09rem;
+      border-radius: 6px;
+      padding: 0.3rem 0.8rem;
+      transition: 0.2s;
+    }
+    nav a:hover, nav a.active {
+      background: #fff;
+      color: #1e3a8a;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .main-content-wrapper {
+      max-width: 520px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(10px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+    h1 {
+      font-size: 1.9rem;
+      margin-top: 0;
+      text-align: center;
+      color: #1e3a8a;
+    }
+    .add-goal-form label {
+      font-weight: 600;
+      margin-top: 1em;
+      display: block;
+    }
+    .add-goal-form input,
+    .add-goal-form select,
+    .add-goal-form textarea {
+      width: 100%;
+      padding: 0.75em;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      background: #f8fbff;
+      margin-top: 0.3em;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .add-goal-form input:focus,
+    .add-goal-form select:focus,
+    .add-goal-form textarea:focus {
+      border-color: #2563eb;
+      background: #fff;
+    }
+    .form-actions {
+      margin-top: 1.6em;
+      display: flex;
+      justify-content: space-between;
+      gap: 1em;
+    }
+    .submit-btn, .cancel-btn {
+      flex: 1;
+      padding: 0.75em;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #fff;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+    }
+    .cancel-btn {
+      background: #e6f0ff;
+      color: #1e3a8a;
+    }
+    .cancel-btn:hover {
+      background: #f3f6fa;
+      transform: translateY(-2px);
+    }
+    .msg-success, .msg-error {
+      text-align: center;
+      margin-top: 1.3em;
+      border-radius: 8px;
+      padding: 0.7em;
+      font-weight: 600;
+    }
+    .msg-success { background: #e8fbe6; color: #18822a; }
+    .msg-error { background: #ffeaea; color: #d10c0c; }
+
+    .footer {
+      background: #102048;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+    .footer-links {
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .footer-links a {
+      color: #fff;
+      opacity: 0.8;
+      text-decoration: none;
+    }
+    .footer-links a:hover { opacity: 1; text-decoration: underline; }
+
+    /* Goals Section */
+    .goals-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .add-goal-link {
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .goal-card {
+      background: #f9fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .goal-card h3 {
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+    .progress-bar-bg {
+      background: #e0e7ff;
+      border-radius: 10px;
+      height: 10px;
+      margin: 0.5rem 0;
+    }
+    .progress-bar {
+      background: #2563eb;
+      height: 10px;
+      border-radius: 10px;
+      width: 0;
+      transition: width 0.3s ease;
+    }
+    .goal-actions {
+      margin-top: 0.7rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .goal-actions button {
+      flex: 1;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #e6f0ff;
+      color: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="navbar-content">
+      <div class="logo"><i class="bi bi-cash-coin"></i>Fintrack</div>
+      <nav>
+        <a href="dash.html"><i class="bi bi-house-door"></i> Dashboard</a>
+        <a href="expenses.html"><i class="bi bi-currency-rupee"></i> Expenses</a>
+        <a href="goals.html" class="active"><i class="bi bi-bullseye"></i> Goals</a>
+        <a href="reports.html"><i class="bi bi-bar-chart"></i> Reports</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Add Goal Form -->
+  <div class="main-content-wrapper">
+    <h1><i class="bi bi-plus-circle"></i> Add Goal</h1>
+    <form class="add-goal-form" id="addGoalForm" autocomplete="off">
+      <label for="goal-name">Goal Name</label>
+      <input type="text" id="goal-name" required placeholder="e.g. Buy a Car" />
+
+      <label for="goal-amount">Target Amount (₹)</label>
+      <input type="number" id="goal-amount" min="1" required placeholder="e.g. 50000" />
+
+      <label for="goal-date">Target Date</label>
+      <input type="date" id="goal-date" required />
+
+      <label for="goal-priority">Priority</label>
+      <select id="goal-priority" required>
+        <option value="">Select Priority</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+      </select>
+
+      <label for="goal-desc">Description</label>
+      <textarea id="goal-desc" rows="3" placeholder="e.g. Save gradually every month"></textarea>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="submit-btn">Add Goal</button>
+      </div>
+      <div id="msg"></div>
+    </form>
+  </div>
+
+  <!-- Goals List Section -->
+  <div class="main-content-wrapper" id="goalsSection" style="display:none;">
+    <div class="goals-header">
+      <h1><i class="bi bi-bullseye"></i> My Goals</h1>
+    </div>
+    <div class="goals-list" id="goalsList"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Support</a>
+      <a href="#">Contact</a>
+    </div>
+    <small>&copy; 2025 Fintrack. All rights reserved.</small>
+  </footer>
+
+<script>
+  // Handle Add Goal
+  document.getElementById("addGoalForm").onsubmit = function(e) {
+    e.preventDefault();
+    let goal = {
+      name: document.getElementById("goal-name").value,
+      amount: document.getElementById("goal-amount").value,
+      date: document.getElementById("goal-date").value,
+      priority: document.getElementById("goal-priority").value,
+      desc: document.getElementById("goal-desc").value,
+      saved: 0
+    };
+
+    if (goal.name && goal.amount > 0 && goal.date && goal.priority) {
+      let goals = JSON.parse(localStorage.getItem("goals") || "[]");
+      goals.push(goal);
+      localStorage.setItem("goals", JSON.stringify(goals));
+
+      // Show success message
+      document.getElementById("msg").innerHTML =
+        '<div class="msg-success">🎉 Goal Added Successfully!</div>';
+
+      // Show goals section
+      document.getElementById("goalsSection").style.display = "block";
+
+      // ✅ Re-render all goals
+      renderGoals();
+
+      // Reset form
+      document.getElementById("addGoalForm").reset();
+    } else {
+      document.getElementById("msg").innerHTML =
+        '<div class="msg-error">⚠️ Please fill all required fields.</div>';
+    }
+  };
+
+  // Render ALL goals (in order)
+  function renderGoals() {
+    let list = document.getElementById("goalsList");
+    list.innerHTML = ""; // 🧹 clear previous list
+    let goals = JSON.parse(localStorage.getItem("goals") || "[]");
+
+    goals.forEach(goal => {
+      let div = document.createElement("div");
+      div.className = "goal-card";
+      div.innerHTML = `
+        <h3><i class="bi bi-bullseye"></i> ${goal.name}</h3>
+        <div class="progress-bar-bg">
+          <div class="progress-bar" style="width: 0%"></div>
+        </div>
+        <div>₹${goal.saved} / ₹${goal.amount}</div>
+        <small>🎯 Target: ${goal.date} | Priority: ${goal.priority}</small>
+        <p>${goal.desc || ""}</p>
+        <div class="goal-actions">
+          <button>Edit</button>
+          <button>Track</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  // Load saved goals on page load
+  window.onload = () => {
+    let goals = JSON.parse(localStorage.getItem("goals") || "[]");
+    if (goals.length) {
+      document.getElementById("goalsSection").style.display = "block";
+      renderGoals();
+    }
+  };
+</script>
